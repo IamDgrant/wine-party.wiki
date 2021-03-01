@@ -5,7 +5,7 @@
 * Users can login, sign up, logout
 * Users can't use certain features without logging in 
   * Adding host to "cart" and reserving/hiring Party Host
-* Future add on to have party hosts have a signup/login portal.
+* Future add on to have party hosts to have a signup/login portal.
 
 # 3. Host
 * Users can view all hosts (discover) via location proximity(based on zip code)
