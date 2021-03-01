@@ -5,9 +5,10 @@
 * Users can login, sign up, logout
 * Users can't use certain features without logging in 
   * Adding host to "cart" and reserving/hiring Party Host
+* Future add on to have party hosts have a signup/login portal.
 
 # 3. Host
-* Users can view all hosts (discover) via location proximity(based on zipcode)
+* Users can view all hosts (discover) via location proximity(based on zip code)
 * Users can view host details based on host being a mixologist or sommelier
 * Users can check host availability
 * Users can add and hire hosts
