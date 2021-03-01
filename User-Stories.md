@@ -147,54 +147,24 @@ As a **logged in user** I want to **view specific hosts** so that **I can see de
 
 ### Acceptance Criteria
 **Given** that I am a **logged-in user**
-  1. **When** I am viewing a specific tree
-      * **Then** I will see the tree at `/trees/:id(\\d+)` that shows `name`, `cityState`, `detLocation`, `description`, `userName`, buttons to [mark the tree as "climbed" or "want to climb"](https://github.com/IamDgrant/wine-party/wiki/User-Stories#mark-tree-as-climbed-or-want-to-climb), and all connected reviews. Each review will show `reviewer`, `difficulty`, `funFactor`,`viewFromTop`, and `reviewText`.
+  1. **When** I am viewing a specific host
+      * **Then** I will see the host at `/hosts/:id(\\d+)` that shows ` First name`, `Last name`, `cityState`, `description`, buttons to [reserve the host](https://github.com/IamDgrant/wine-party/wiki/User-Stories#reserve-your-host), and all connected reviews. Each review will show `reviewer` and `reviewText`.
 
-## _Create Tree_
-As a **registered user**, I want to **add new trees to the site**, so that I and others can **review them and add them to our forests**.
-
-### Questions
-* What route will be used to get to the "Create Tree" form?
-  * User will be directed to a "Create Tree" form via the `/trees/new` route
-  * The form will use a method of `POST` with an action of `/trees`
-* What fields will be shown on the form?
-  * Name (`name`), closest city and/or state (`cityState`), detailed location or address (`detLocation`), and a description of the tree and its climb (`description`) 
-  * `addedBy` will be set on the backend to id of user who is logged in and creating the tree
-* What happens when a user enters invalid credentials?
-    * Use express middleware to send error to a front end error display text field
-* Where will we redirect a user after creating a tree?
-  * To that detailed view page of the newly created tree (`/trees/:id(\\d+)`)
-* Is this tree in the user’s forest by default?
-  * No, but they will have an option to add it in the detailed view of the tree.
-* What happens if a tree already exists?
-  * Due to the "uniqe" constraints on the fields to create a tree, the user will receive an error.
-* How will we protect from cross-site request forgery?
-  * We will use the `csurf` package
-
-### Acceptance Criteria
-**Given** that I am a **logged-in user**
-  1. **When** I fill in the add tree form with valid information
-      * **Then** the new tree appears listed.
-  2. * **When** I add invalid or missing information to the form and attempt to submit
-      * **Then** the form validations fail and return me to the form with an error message.
-
-## _Mark tree as "climbed" or "want to climb"_
-As a **logged-in user** I want to be able to click a button so that I can mark a tree as “climbed” or "want to climb"
+## _Reserve a Host_
+As a **logged-in user** I want to be able to click a button so that I can reserve a host for event
 ## Questions
   * Where will the buttons be available for a user?
-    * On the detailed view of trees (`/trees/:id(\\d+)`)
-  * How would the page let the user know a tree has been marked as “climbed”?
-    * By changing the text and color dynamically without refreshing entire page(AJAX)
-  * How would our app handle updating the database?
-    * Changing the `BOOLEAN` value to `true` for “climbed” and `false` to “want to climb”
-  * Will users be able to mark trees from the discover page?
-    * Marking trees will only be available in the detailed view of a specific tree at first, and as a stretch goal next to the tree in the list view.
-  * Will users be able to toggle how trees in their forest are marked?
-    * Yes, by clicking on the tree to get to the detailed view of the tree where the buttons will be available.
-  * Will users be able to remove trees from their forest?
-    * As a stretch goal, a "remove" button will be available next to trees in the forest. This will remove trees by deleting the coresponding entry in the `ForestConnections` table.
-  * What will happen if a user clicks on "climbed" or "Want to climb" and the tree is already in their forest?
-    * A new row in the `ForestConnections` table will not be created, rather it will be changed if they clicked a different button or nothing will happen if it already exists. As such, any time a user clicks one of these buttons, we will have to first check if a connection already exists. If it already exists with the button they clicked, we can send an alert to the browser that says "You have already marked this tree as climbed" or "You have already marked this tree as not climbed"
+    * On the detailed view of host (`/trees/:id(\\d+)`)
+  * How would the page let the user know a host has been reserved?
+    * By marking them reserved and added to calendar
+  * How would my app handle updating the database?
+    * Changing the `BOOLEAN` value to `true` for “reserved” and adding reserved date and `false` to "not reserved"
+  * Will users be able to toggle if host is reserved?
+    * Yes, by clicking on the host and having calendar popup.
+  * Will users be able to remove reserved host from their event?
+    * As a stretch goal, a "remove" button will be available next to host in the event. This will remove host by deleting the coresponding entry in the database.
+  * What will happen if a user clicks on "reserve" and the host is already in their event?
+    * A new row in entry in the  database will not be created. And a reminder that this host is already selected for the event.
     
 ### Acceptance Criteria
 **Given** I am a logged-in user
