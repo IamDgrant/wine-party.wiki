@@ -168,115 +168,76 @@ As a **logged-in user** I want to be able to click a button so that I can reserv
     
 ### Acceptance Criteria
 **Given** I am a logged-in user
-  1. **When** I click the “climbed” button
-      * **Then** the *GoodTrees App* will use AJAX to update the climb status button by changing the color and the text to “climbed!”
-  2. **When** I click the “want to climb” button
-      * **Then** the **GoodTrees App* will use AJAX to update the climb status by changing the color and the text to “want to climb”
-  3. **When** I click either button on a tree that is already in my forest
-      * **Then** either nothing will happen in the database and an alert will be sent to the browser or the row in the `ForestConnections` table will be updated if it is different from what is already there.
+  1. **When** I click the "reserve" button
+      * **Then** the *Wine Party App* will display a calendar popup to pick the date of the event and reserve the host.
+  3. **When** I click "reserve" button on a host that is already reserved
+      * **Then** either nothing will happen in the database and an alert will be sent to the browser or the database will be updated if it is different date than what was reserved.
 
 ## _View User Page_
-As a **logged in user**, I want to be able to **view my own forest and climber score** so that I can **keep track of trees I have climbed and want to climb**.
+As a **logged in user**, I want to be able to **view my own events** so that I can **keep track of events and hosts**.
 ### Questions
-* How will a user navigate to their own forest page?
-    * By clicking on "My Forest" in the [nav bar](https://github.com/IamDgrant/wine-party/wiki/User-Stories#nav-bar).
+* How will a user navigate to their own events page?
+    * By clicking on "My Events" in the [nav bar](https://github.com/IamDgrant/wine-party/wiki/User-Stories#nav-bar).
 * How will the user's page look?
-    * At the top of the page it will say "`userName`'s Forest", followed by their "`userName`'s Climber Score" ([handled below](https://github.com/IamDgrant/wine-party/wiki/User-Stories#climber-score), defaults to `0`) an unordered list of "Trees I have climbed" and then "Trees I want to climb".
-    * Formatting can be the same as the `/trees` view
-* Should we show something different for a new user because there will be no trees in the forest?
-  * When there are no trees, show an extra link in the middle of the page that redirects to `/trees` with an invitation to "Grow your forest by adding trees you have climbed or want to climb!".
-* What will happen when a user clicks on a tree name?
-  * The same thing that happens when they click on a tree name in the `/trees` view. They will be redirected to the detailed view of the tree at `/trees/:id(\\d+)`.
-* Will users be able to remove trees from their forest?
-    * As a stretch goal, a "remove" button will be available next to trees in the forest, only when a user is looking at their own forest. This will remove trees by deleting the coresponding entry in the `TreeConnections` table with a `DELETE` request to `/treeConnections`. The correction row in the table will be found using `where` with the `treeId` and `userId`.
+    * At the top of the page it will say "`First Name`'s Events"
+    * Formatting can be the same as the `/hosts` view
+* Should we show something different for a new user because there will be no events?
+  * When there are no events, show an extra link in the middle of the page that redirects to `/events` with an invitation to "Create an event and find your Host!".
+* What will happen when a user clicks on a Event name?
+  * The same thing that happens when they click on a host name in the `/hosts` view. They will be redirected to the detailed view of the event at `/events/:id(\\d+)`.
+* Will users be able to remove events?
+    * A "remove" button will be available next to event, only when a user is looking at their list of events. This will remove event by deleting the corresponding entry in the database with a `DELETE` request to `/events`. The correction row in the table will be found using `where` with the `eventId` and `userId`.
 
 ### Acceptance Criteria
 **Given** that I'm a logged-in user and
-1. **When** I am viewing my own forest page
-      * **Then** I will see "`userName`'s Foest" at the top, followed by a list of "Trees I have climbed" and then "Trees I want to climb".
-  2. **When** I click on the tree names of trees in my forest
-      * **Then** I will be redirected to that trees detailed page view at `/trees/:id(\\d+)`
+1. **When** I am viewing my own home page
+      * **Then** I will see "Welcome `First Name` at the top, followed by a list of "Upcoming and past events".
+  2. **When** I click on the event names
+      * **Then** I will be redirected to that events detailed page view at `/events/:id(\\d+)`
 
-## _Review Tree_
-As a **logged in user**, I want to be able to **review trees** so that I and others **read see my reviews**.
+## _Review Host
+As a **logged in user**, I want to be able to **review hosts** so that I and others **read/see my reviews**.
 
 ### Questions
-* How will a user access the review form for a tree?
+* How will a user access the review form for a host?
   * User will click on a review button which will redirect them to `/reviews/new`
 * What is included on the review form for the tree?
-  * reviewText, difficulty, funFactor, viewFromTop 
+  * reviewText, "star" rating 
 * What type of elements are used for those form items?
   * reviewText: `textarea`
-  * difficulty: `select` element with four `option` elements 
-    * easy (value=1), medium (value=2), hard (value=3), danger seeker (value=4)
-  * funFactor: `select` element with four `option` elements 
-    * boring (value=1), okay (value=2), enjoyable (value=3), amazing (value=4)
-  * viewFromTop: `select` element with four `option` elements 
-    * dull (value=1), good (value=2), great (value=3), mesmerizing (value=4)
+  * Stars: `select` element with five `option` elements 
+    * Bad (value=1), Below Average (value=2), Average (value=3), Good (value=4), Amazing (value=5)
 * Where should the user be redirected after reviewing?
-  * User will be redirected to the detailed view of the tree they reviewed `/trees/:id(\\d+)`
+  * User will be redirected to the detailed view of the host they reviewed `/hosts/:id(\\d+)`
 * How will we protect from cross-site request forgery?
   * We will use the `csurf` package
 
 ### Acceptance Criteria
 **Given** that I'm a logged-in user and
    1. **When** I'm on the `/reviews/new` route
-      * **Then** there will be a review form with four fields (described above) and a "Submit" button to submit the form.
+      * **Then** there will be a review form with five fields (described above) and a "Submit" button to submit the form.
   2. **When** I try to fill out the form with empty inputs press the "Submit" button
       * **Then** at the top of the form, I will see a red message "Review fields cannot be empty"
   3. **When** I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
-      * **Then** I will be redirected to the detailed view of the tree I reviewed `/trees/:id(\\d+)`
-
-## _Climber Score_
-As a **logged in user**, I want to **know my "Climber Score"**, so I can **be motivated to get out there and climb more trees**.
-### Questions
-* Where will a user a climb score?
-    * In a [user page](https://github.com/IamDgrant/wine-party/wiki/User-Stories#view-own-forest-and-climber-score) at `/users/:id(\\d+)`
-* How will a user's climb score be calculated?
-    * By adding up the number of trees they have climbed with more difficult trees being worth more points.
-    * We will have a function that calculates a user's climb score that can be invoked here and potentially in our stretch goal below
-### Acceptance Criteria
-**Given** that I'm a logged-in user and
-   1. **When** I'm on a `/users/:id(\\d+)` route
-      * **Then** I will see a Climber Score near the top of the screen under "`userName`'s Forest"
+      * **Then** I will be redirected to the detailed view of the host I reviewed `/hosts/:id(\\d+)`
 
 &nbsp;
 
 # User Stories Stretch Goals
 
-## _Highest Climbers_
+## _Mark a host as favorite_
 
-As a **logged in user** I want to **be able click a "Highest Climbers" button in the nav bar** so that I can **see all the users ranked by their climber score**.
-
-### Questions
-* What route will be used to redirect to this page?
-    * `/users`
-* How will all users be displayed?
-    * In an ordered list of `userName`: followed by the calculated climber score.
-* What will happen if a user clicks on a `userName`?
-    * The user will be redirected to that users forest and climber score page at `/users/:id(\\d+)`
-
-### Acceptance Criteria
-
-**Given** that I'm a logged-in user and
-   1. **When** I'm on the `/users/` route
-      * **Then** I will see a list of all `userNames` and their climber scores ordered from highest to lowest.
-    2. **When** I click on a `userName`
-      * **Then** I will be redirected to that user's page `/users/:id(\\d+)`.
-
-## _Mark a tree as favorite_
-
-As a **logged-in-user** I want to be able to **favorite** a tree, so that I can I keep a record of my **favorited trees** that I’ve climbed or want to climb in my personal **forest**.
+As a **logged-in-user** I want to be able to **favorite** a host, so that I can I keep a record of my **favorited hosts** that I’ve reserved before.
 
 ### Questions
 
-* How would the page let the user know a tree has been “favorited”?
-  * It changes the color of the word "favorite" when they click on it next to the tree.
-* How would the app update the database with the “favorited” trees?
-  * We will use sequelize to toggle the `favStatus` from the default `false` to true.
+* How would the page let the user know a host has been “favorited”?
+  * It changes the color of the word "favorite" when they click on it next to the host.
+* How would the app update the database with the “favorited” hosts?
+  * We will use FLAS SQLAlchemy to toggle the `favStatus` from the default `false` to true.
 
 ### Acceptance Criteria
 
 **Given** I am a user that’s signed in.
-  1. **When** I click on add **favorite tree** 
-      * **Then** the new tree appears listed.
+  1. **When** I click on add **favorite host** 
+      * **Then** the new host appears listed.
