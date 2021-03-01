@@ -4,7 +4,7 @@
 
 The project and idea was created by Andre Grant.
 
-## [Feature List]()
+## [Feature List](https://github.com/IamDgrant/wine-party/wiki/MVP-Feature-List)
 List of features needed for the minimum viable product, MVP
 
 ## [User Stories and Acceptance Criteria]()
