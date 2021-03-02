@@ -18,8 +18,11 @@
 * Users can check host availability
 * Users can add and hire hosts
 
-# 5. Reviews
+# 5. Profile Image
+* User can create, read, update, delete a photo.
+
+# 6. Reviews
 * Users can review already created hosts with a description and rate them on a "star" scale of 1 to 5:
 
-# 6. Host Confirm Status(STRETCH GOAL)
+# 7. Host Confirm Status(STRETCH GOAL)
 * Users will be able to see that the host is confirmed for the event.
