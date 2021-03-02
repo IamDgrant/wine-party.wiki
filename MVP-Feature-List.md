@@ -7,14 +7,19 @@
   * Adding host to "cart" and reserving/hiring Party Host
 * Future add on to have party hosts to have a signup/login portal.
 
-# 3. Host
+# 3. Event
+
+* User can create, read, update and delete an event.
+* User can add/delete host to/from an event.
+
+# 4. Host
 * Users can view all hosts (discover) via location proximity(based on zip code)
 * Users can view host details based on host being a mixologist or sommelier
 * Users can check host availability
 * Users can add and hire hosts
 
-# 4. Reviews
+# 5. Reviews
 * Users can review already created hosts with a description and rate them on a "star" scale of 1 to 5:
 
-# 5. Host Confirm Status
+# 6. Host Confirm Status(STRETCH GOAL)
 * Users will be able to see that the host is confirmed for the event.
