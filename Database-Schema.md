@@ -1,5 +1,8 @@
 Schema for PostgresQL using Flask SQLAlchemy ORM
 
+![Wine Party Database Schema](https://share.icloud.com/photos/0LXBlkKYJkbN8OWjeEAwR7nAQ)
+
+
 ## Users
 
 | Attribute Name | Attribute Type |             Constraints            |
